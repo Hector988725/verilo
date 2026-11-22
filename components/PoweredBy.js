@@ -1,6 +1,7 @@
 "use client";
 import React, { useRef, useState } from "react";
 import Link from "next/link";
+import Monitor from "./Monitor";
 
 // "Powered by Hector365" — header (patli patti) aur footer (chhoti pill) dono ke liye.
 // Normal flow me hai (fixed nahi), to kisi button/text ko dhakta nahi. Print me chhup jaata hai.
@@ -115,6 +116,7 @@ export default function PoweredBy({ variant = "footer" }) {
         <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: 1.4, color: "#9A8A76", textTransform: "uppercase" }}>Powered by</span>
         <span style={{ fontSize: 12, fontWeight: 800, color: NAVY, letterSpacing: -0.1, textShadow: "0 1px 0 #fff" }}>Hector<span style={{ color: ORANGE }}>365</span></span>
         <Sheets open={open} setOpen={setOpen} />
+        <Monitor />
       </div>
     );
   }
