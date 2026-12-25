@@ -403,6 +403,7 @@ export default function ProfileClient() {
             <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 8px' }}>
               Signed in as {user.email} ·{' '}
               <a href="#" onClick={(e) => { e.preventDefault(); signOut(); }} style={{ textDecoration: 'underline' }}>Sign out</a>
+              {' · '}<a href="/delete-account" style={{ textDecoration: 'underline' }}>Delete my account</a>
             </p>
           )}
 

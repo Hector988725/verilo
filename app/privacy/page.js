@@ -37,6 +37,7 @@ export default function PrivacyPage() {
 
         <h4 style={{ marginTop: 16, marginBottom: 6 }}>Data Retention & Deletion</h4>
         <p>You can permanently delete your own listing at any time from your listing's management page. This removes your listing and associated data from public view.</p>
+        <p>If you signed in only to rate or review a service, you can delete your account and the reviews linked to it at any time from <a href="/delete-account" style={{ color: '#8C6224' }}>Delete Account</a>.</p>
 
         <h4 style={{ marginTop: 16, marginBottom: 6 }}>Your Rights & Complaints</h4>
         <p>You can ask us to correct or delete your information by writing to us. We acknowledge complaints within 48 hours and aim to resolve them within 30 days.</p>

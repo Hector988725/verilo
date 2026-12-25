@@ -2,6 +2,7 @@
 import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Monitor from "./Monitor";
+import HideInPlayApp from "./HideInPlayApp";
 
 // "Powered by Hector365" — header (patli patti) aur footer (chhoti pill) dono ke liye.
 // Normal flow me hai (fixed nahi), to kisi button/text ko dhakta nahi. Print me chhup jaata hai.
@@ -93,7 +94,7 @@ function Sheets({ open, setOpen }) {
           Verilo is built and run by <b style={{ color: NAVY }}>Hector<span style={{ color: ORANGE }}>365</span></b>, Anuppur (M.P.).
           <div style={{ marginTop: 8, display: "flex", gap: 14 }}>
             <Link href="/contact" onClick={close} style={{ color: "#14342A", fontWeight: 700 }}>Contact Us</Link>
-            <Link href="/pricing" onClick={close} style={{ color: "#14342A", fontWeight: 700 }}>Pricing</Link>
+            <HideInPlayApp><Link href="/pricing" onClick={close} style={{ color: "#14342A", fontWeight: 700 }}>Pricing</Link></HideInPlayApp>
           </div>
         </div>
       </div>

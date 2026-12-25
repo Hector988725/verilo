@@ -11,6 +11,7 @@ import { trackEvent } from '../../../lib/track';
 import { useLanguage } from '../../../components/LanguageProvider';
 import { ShopCard, productHits } from '../../../components/ShopCard';
 import AdSlot from '../../../components/AdSlot';
+import HideInPlayApp from '../../../components/HideInPlayApp';
 
 // City Shops view shows shops 20 at a time ("Show more" adds the next 20).
 const SHOPS_PAGE_SIZE = 20;
@@ -322,6 +323,7 @@ function CityPageContent() {
         </div>
       </header>
 
+      <HideInPlayApp>
       <div style={{
         margin: '14px 0 18px', padding: '10px 14px', borderRadius: 12,
         background: 'rgba(232,163,61,0.10)', border: '1px solid rgba(232,163,61,0.3)',
@@ -354,6 +356,7 @@ function CityPageContent() {
           </a>
         </div>
       </div>
+      </HideInPlayApp>
 
       {pinFromUrl && (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 12, padding: '9px 12px', marginBottom: 10, fontSize: 13 }}>
