@@ -136,11 +136,12 @@ export default function AdSlot({ city, overlay = null, below = null, side = null
   // Hero: ad poori upar ki jagah bharta hai (bina frame), uske upar Verilo + shehar ka naam + bhasha; ad ke niche Good Morning line (page me)
   return (
     <div className="hero-row">
+    <div className="hero-main">
     <div ref={boxRef} className="hero-ad">
       <style>{`
         @keyframes adShine { 0% { transform: translateX(-120%) skewX(-20deg); } 60%, 100% { transform: translateX(260%) skewX(-20deg); } }
         @keyframes adPulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.75), 0 4px 14px rgba(0,0,0,.35); } 70%,100% { box-shadow: 0 0 0 12px rgba(255,255,255,0), 0 4px 14px rgba(0,0,0,.35); } }
-        .ad-cta { position: relative; overflow: hidden; animation: adPulse 1.8s ease-out infinite; }
+        .ad-cta { position: relative; overflow: hidden; }
         .ad-cta::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 38%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); animation: adShine 3.6s ease-in-out infinite; }
         @media (prefers-reduced-motion: reduce) { .ad-cta, .ad-cta::after { animation: none; } }
       `}</style>
@@ -167,24 +168,16 @@ export default function AdSlot({ city, overlay = null, below = null, side = null
         <div aria-hidden="true" className="hero-overlay" style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 96, background: 'linear-gradient(to bottom, rgba(0,0,0,.6), rgba(0,0,0,0))', pointerEvents: 'none' }} />
       </div>
       {overlay && <div className="hero-overlay" style={{ position: 'absolute', top: 0, left: 0, right: 0, padding: 'calc(var(--hero-pad, 20px)) 16px 0', zIndex: 2, pointerEvents: 'none' }}>{overlay}</div>}
-      <span style={{ ...chip, bottom: 24, right: isVideo ? 62 : 12, zIndex: 2 }}>Sponsored</span>
+      <span style={{ ...chip, bottom: 12, right: isVideo ? 62 : 12, zIndex: 2 }}>Sponsored</span>
       {isVideo && (
         <button type="button" onClick={toggleSound} aria-label={sound ? 'Mute' : 'Sound on'}
-          style={{ ...chip, bottom: 20, right: 12, zIndex: 2, border: 'none', cursor: 'pointer', fontSize: 15, padding: '5px 10px', lineHeight: 1 }}>
+          style={{ ...chip, bottom: 8, right: 12, zIndex: 2, border: 'none', cursor: 'pointer', fontSize: 15, padding: '5px 10px', lineHeight: 1 }}>
           {sound ? '🔊' : '🔇'}
         </button>
       )}
       {isVideo && dataSaver && !manualPlay && (
         <button type="button" onClick={(e) => { e.stopPropagation(); setManualPlay(true); }} aria-label="Play"
           style={{ position: 'absolute', inset: 0, margin: 'auto', width: 54, height: 54, borderRadius: '50%', border: 'none', background: 'rgba(0,0,0,.6)', color: '#fff', fontSize: 22, cursor: 'pointer', zIndex: 2 }}>▶</button>
-      )}
-      {href && (
-        <button type="button" onClick={(e) => { e.stopPropagation(); open(); }} className="ad-cta"
-          style={{ position: 'absolute', left: 12, bottom: 20, zIndex: 2, maxWidth: '62%', display: 'flex', alignItems: 'center', gap: 10, border: '2px solid #fff', cursor: 'pointer', background: '#14342A', color: '#fff', padding: '10px 16px', borderRadius: 999, fontSize: 14, fontWeight: 800, fontFamily: 'inherit' }}>
-          <span aria-hidden="true" style={{ fontSize: 16, lineHeight: 1 }}>👆</span>
-          <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{ctaLabel(ad)}</span>
-          <span aria-hidden="true" style={{ fontSize: 18, lineHeight: 1 }}>→</span>
-        </button>
       )}
       {ads.length > 1 && (
         <span style={{ position: 'absolute', bottom: 4, left: 0, right: 0, display: 'flex', gap: 5, justifyContent: 'center', pointerEvents: 'none', zIndex: 2 }}>
@@ -193,6 +186,17 @@ export default function AdSlot({ city, overlay = null, below = null, side = null
           ))}
         </span>
       )}
+    </div>
+    {href && (
+      <button type="button" onClick={open} className="ad-cta"
+        style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, width: '100%', border: 'none', cursor: 'pointer', background: '#14342A', color: '#fff', padding: '13px 16px', fontSize: 15, fontWeight: 800, textAlign: 'left', fontFamily: 'inherit', borderRadius: 0 }}>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+          <span aria-hidden="true" style={{ fontSize: 17, lineHeight: 1 }}>👆</span>
+          <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{ctaLabel(ad)}</span>
+        </span>
+        <span aria-hidden="true" style={{ fontSize: 19, lineHeight: 1 }}>→</span>
+      </button>
+    )}
     </div>
     {below && <div className="hero-below">{below}</div>}
     {side && <div className="hero-side">{side}</div>}
