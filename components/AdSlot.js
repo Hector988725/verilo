@@ -25,7 +25,7 @@ function ctaLabel(ad) {
 
 // Shehar ke hisaab ka ad: image ya chhota video. Video bina awaaz ke apne aap chalta hai;
 // awaaz sirf 🔊 dabane par (browser ka rule). Ad na ho to kuch nahi dikhta (jagah nahi ghirti).
-export default function AdSlot({ city }) {
+export default function AdSlot({ city, overlay = null, fallback = null }) {
   const [ads, setAds] = useState([]);
   const [idx, setIdx] = useState(0);
   const [sound, setSound] = useState(false);
@@ -114,7 +114,7 @@ export default function AdSlot({ city }) {
     }
   }, [ad, inView, sound, dataSaver, manualPlay]);
 
-  if (!ad) return null;
+  if (!ad) return fallback;
   const href = adHref(ad);
   const isVideo = ad.media_type === 'video';
 
@@ -133,55 +133,65 @@ export default function AdSlot({ city }) {
   }
 
   const chip = { position: 'absolute', background: 'rgba(0,0,0,.55)', color: '#fff', fontSize: 10.5, fontWeight: 700, letterSpacing: 0.4, padding: '3px 8px', borderRadius: 999 };
+  // Hero: ad poori upar ki jagah bharta hai (bina frame), uske upar Verilo + shehar ka naam + bhasha; ad ke niche Good Morning line (page me)
   return (
-    <div ref={boxRef} style={{ margin: '0 auto 16px', maxWidth: 560 }}>
-     <div style={{ borderRadius: 14, overflow: 'hidden', border: '1px solid var(--line)', background: '#fff', boxShadow: '0 2px 10px rgba(0,0,0,.06)' }}>
+    <div ref={boxRef} className="hero-ad" style={{ position: 'relative', overflow: 'hidden', background: '#111', aspectRatio: '16 / 9', maxHeight: 380, width: 'calc(100% + var(--hero-bleed, 32px))' }}>
+      <style>{`
+        @keyframes adShine { 0% { transform: translateX(-120%) skewX(-20deg); } 60%, 100% { transform: translateX(260%) skewX(-20deg); } }
+        @keyframes adPulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.75), 0 4px 14px rgba(0,0,0,.35); } 70%,100% { box-shadow: 0 0 0 12px rgba(255,255,255,0), 0 4px 14px rgba(0,0,0,.35); } }
+        .ad-cta { position: relative; overflow: hidden; animation: adPulse 1.8s ease-out infinite; }
+        .ad-cta::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 38%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); animation: adShine 3.6s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .ad-cta, .ad-cta::after { animation: none; } }
+      `}</style>
       <div
         role={href ? 'link' : undefined}
         tabIndex={href ? 0 : undefined}
         aria-label={ad.title || 'Sponsored'}
         onClick={href ? open : undefined}
         onKeyDown={href ? (e) => { if (e.key === 'Enter') open(); } : undefined}
-        style={{ position: 'relative', overflow: 'hidden', background: '#111', aspectRatio: '16 / 9', width: '100%', cursor: href ? 'pointer' : 'default' }}
+        style={{ position: 'absolute', inset: 0, cursor: href ? 'pointer' : 'default' }}
       >
         {isVideo ? (
           <video
             key={ad.id} ref={vidRef} src={ad.media_url} poster={ad.poster_url || undefined}
             muted={!sound} playsInline disablePictureInPicture disableRemotePlayback controlsList="nodownload noremoteplayback" preload={dataSaver ? 'none' : 'metadata'} loop={ads.length < 2}
             onEnded={() => { if (ads.length > 1) setIdx((i) => i + 1); }}
-            style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={ad.id} src={ad.media_url} alt={ad.title || 'Sponsored'} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
+          <img key={ad.id} src={ad.media_url} alt={ad.title || 'Sponsored'} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         )}
-        <span style={{ ...chip, top: 8, left: 8 }}>Sponsored</span>
-        {isVideo && (
-          <button type="button" onClick={toggleSound} aria-label={sound ? 'Mute' : 'Sound on'}
-            style={{ ...chip, bottom: 8, right: 8, border: 'none', cursor: 'pointer', fontSize: 15, padding: '5px 10px', lineHeight: 1 }}>
-            {sound ? '🔊' : '🔇'}
-          </button>
-        )}
-        {isVideo && dataSaver && !manualPlay && (
-          <button type="button" onClick={(e) => { e.stopPropagation(); setManualPlay(true); }} aria-label="Play"
-            style={{ position: 'absolute', inset: 0, margin: 'auto', width: 54, height: 54, borderRadius: '50%', border: 'none', background: 'rgba(0,0,0,.6)', color: '#fff', fontSize: 22, cursor: 'pointer' }}>▶</button>
-        )}
-        {ads.length > 1 && (
-          <span style={{ position: 'absolute', bottom: 8, left: 0, right: 0, display: 'flex', gap: 5, justifyContent: 'center', pointerEvents: 'none' }}>
-            {ads.map((a, i) => (
-              <i key={a.id} style={{ width: 6, height: 6, borderRadius: '50%', background: i === idx % ads.length ? '#fff' : 'rgba(255,255,255,.45)' }} />
-            ))}
-          </span>
-        )}
+        {/* upar halka kaala parda taaki Verilo/shehar ka naam saaf padhe */}
+        <div aria-hidden="true" style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 96, background: 'linear-gradient(to bottom, rgba(0,0,0,.6), rgba(0,0,0,0))', pointerEvents: 'none' }} />
       </div>
+      {overlay && <div style={{ position: 'absolute', top: 0, left: 0, right: 0, padding: 'calc(var(--hero-pad, 20px)) 16px 0', zIndex: 2, pointerEvents: 'none' }}>{overlay}</div>}
+      <span style={{ ...chip, top: 62, left: 16, zIndex: 2 }}>Sponsored</span>
+      {isVideo && (
+        <button type="button" onClick={toggleSound} aria-label={sound ? 'Mute' : 'Sound on'}
+          style={{ ...chip, bottom: 20, right: 12, zIndex: 2, border: 'none', cursor: 'pointer', fontSize: 15, padding: '5px 10px', lineHeight: 1 }}>
+          {sound ? '🔊' : '🔇'}
+        </button>
+      )}
+      {isVideo && dataSaver && !manualPlay && (
+        <button type="button" onClick={(e) => { e.stopPropagation(); setManualPlay(true); }} aria-label="Play"
+          style={{ position: 'absolute', inset: 0, margin: 'auto', width: 54, height: 54, borderRadius: '50%', border: 'none', background: 'rgba(0,0,0,.6)', color: '#fff', fontSize: 22, cursor: 'pointer', zIndex: 2 }}>▶</button>
+      )}
       {href && (
-        <button type="button" onClick={open}
-          style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, width: '100%', border: 'none', cursor: 'pointer', background: '#14342A', color: '#fff', padding: '11px 14px', fontSize: 14.5, fontWeight: 700, textAlign: 'left' }}>
+        <button type="button" onClick={(e) => { e.stopPropagation(); open(); }} className="ad-cta"
+          style={{ position: 'absolute', left: 12, bottom: 20, zIndex: 2, maxWidth: '62%', display: 'flex', alignItems: 'center', gap: 10, border: '2px solid #fff', cursor: 'pointer', background: '#14342A', color: '#fff', padding: '10px 16px', borderRadius: 999, fontSize: 14, fontWeight: 800, fontFamily: 'inherit' }}>
+          <span aria-hidden="true" style={{ fontSize: 16, lineHeight: 1 }}>👆</span>
           <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{ctaLabel(ad)}</span>
           <span aria-hidden="true" style={{ fontSize: 18, lineHeight: 1 }}>→</span>
         </button>
       )}
-     </div>
+      {ads.length > 1 && (
+        <span style={{ position: 'absolute', bottom: 4, left: 0, right: 0, display: 'flex', gap: 5, justifyContent: 'center', pointerEvents: 'none', zIndex: 2 }}>
+          {ads.map((a, i) => (
+            <i key={a.id} style={{ width: 6, height: 6, borderRadius: '50%', background: i === idx % ads.length ? '#fff' : 'rgba(255,255,255,.45)' }} />
+          ))}
+        </span>
+      )}
     </div>
   );
 }

@@ -290,21 +290,26 @@ function CityPageContent() {
     </Link>
   );
 
+  const renderTopRow = (onAd) => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, marginBottom: onAd ? 0 : 16 }}>
+      <a onClick={(e) => { e.preventDefault(); router.replace('/'); }} href="/" style={{ fontFamily: "'Rozha One', serif", fontSize: 22, color: onAd ? '#fff' : 'var(--navy)', textShadow: onAd ? '0 1px 6px rgba(0,0,0,.6)' : 'none', flexShrink: 0, lineHeight: 1.3, textDecoration: 'none', cursor: 'pointer', pointerEvents: 'auto' }}>Verilo</a>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6, flexShrink: 0, pointerEvents: 'auto' }}>
+        <button type="button" onClick={openSwitcher} className="location-pill" style={{ cursor: 'pointer', fontFamily: 'inherit' }} aria-haspopup="dialog">
+          📍 {city}{cityState ? `, ${cityState}` : ''} <span style={{ fontSize: 10 }}>▾</span>
+        </button>
+        <div style={{ display: 'flex', border: onAd ? '1.5px solid rgba(255,255,255,.85)' : '1.5px solid var(--line-strong)', borderRadius: 999, overflow: 'hidden', background: onAd ? 'rgba(0,0,0,.35)' : 'transparent' }}>
+          <button onClick={() => setLang('en')} style={{ padding: '4px 9px', fontSize: 11, fontWeight: 700, border: 'none', cursor: 'pointer', background: lang === 'en' ? (onAd ? '#fff' : 'var(--navy)') : 'transparent', color: lang === 'en' ? (onAd ? 'var(--navy)' : '#fff') : (onAd ? '#fff' : 'var(--muted)') }}>EN</button>
+          <button onClick={() => setLang('hi')} style={{ padding: '4px 9px', fontSize: 11, fontWeight: 700, border: 'none', cursor: 'pointer', background: lang === 'hi' ? (onAd ? '#fff' : 'var(--navy)') : 'transparent', color: lang === 'hi' ? (onAd ? 'var(--navy)' : '#fff') : (onAd ? '#fff' : 'var(--muted)') }}>हिं</button>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <div className="wrap">
       <header style={{ textAlign: 'left', marginBottom: 6 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, marginBottom: 16 }}>
-          <a onClick={(e) => { e.preventDefault(); router.replace('/'); }} href="/" style={{ fontFamily: "'Rozha One', serif", fontSize: 22, color: 'var(--navy)', flexShrink: 0, lineHeight: 1.3, textDecoration: 'none', cursor: 'pointer' }}>Verilo</a>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6, flexShrink: 0 }}>
-            <button type="button" onClick={openSwitcher} className="location-pill" style={{ cursor: 'pointer', fontFamily: 'inherit' }} aria-haspopup="dialog">
-              📍 {city}{cityState ? `, ${cityState}` : ''} <span style={{ fontSize: 10 }}>▾</span>
-            </button>
-            <div style={{ display: 'flex', border: '1.5px solid var(--line-strong)', borderRadius: 999, overflow: 'hidden' }}>
-              <button onClick={() => setLang('en')} style={{ padding: '4px 9px', fontSize: 11, fontWeight: 700, border: 'none', cursor: 'pointer', background: lang === 'en' ? 'var(--navy)' : 'transparent', color: lang === 'en' ? '#fff' : 'var(--muted)' }}>EN</button>
-              <button onClick={() => setLang('hi')} style={{ padding: '4px 9px', fontSize: 11, fontWeight: 700, border: 'none', cursor: 'pointer', background: lang === 'hi' ? 'var(--navy)' : 'transparent', color: lang === 'hi' ? '#fff' : 'var(--muted)' }}>हिं</button>
-            </div>
-          </div>
-        </div>
+        {/* Ad ho to ad (video/banner) upar ki jagah bharta hai aur Verilo + shehar uske upar; ad na ho to purani row */}
+        <AdSlot city={city} overlay={renderTopRow(true)} fallback={renderTopRow(false)} />
         <p className="greeting-eyebrow">{greetingWord(t)},</p>
         <p className="greeting-headline">{t('find_trusted_people')}</p>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -457,8 +462,6 @@ function CityPageContent() {
         )}
       </div>
       </div>
-
-      <AdSlot city={city} />
 
       {activeTab !== 'all' && (
         <div style={{
