@@ -40,7 +40,8 @@ a { color: inherit; }
 html, body { overflow-x: hidden; }
 
 .wrap { max-width: 620px; margin: 0 auto; padding: 20px 16px 40px; --hero-pad: 20px; --hero-bleed: 32px; }
-.hero-ad { margin: calc(-1 * var(--hero-pad)) 0 14px max(calc(-0.5 * var(--hero-bleed)), calc((100% - 760px) / 2)); }
+.hero-ad { margin: calc(-1 * var(--hero-pad)) 0 14px calc(50% - 50vw); }
+body { overflow-x: clip; }
 @media (min-width: 768px) {
   .wrap { max-width: 900px; padding: 36px 32px 60px; --hero-pad: 36px; --hero-bleed: 64px; }
 }
