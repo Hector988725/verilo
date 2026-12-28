@@ -25,7 +25,7 @@ function ctaLabel(ad) {
 
 // Shehar ke hisaab ka ad: image ya chhota video. Video bina awaaz ke apne aap chalta hai;
 // awaaz sirf 🔊 dabane par (browser ka rule). Ad na ho to kuch nahi dikhta (jagah nahi ghirti).
-export default function AdSlot({ city, overlay = null, fallback = null }) {
+export default function AdSlot({ city, overlay = null, side = null, fallback = null }) {
   const [ads, setAds] = useState([]);
   const [idx, setIdx] = useState(0);
   const [sound, setSound] = useState(false);
@@ -135,7 +135,8 @@ export default function AdSlot({ city, overlay = null, fallback = null }) {
   const chip = { position: 'absolute', background: 'rgba(0,0,0,.55)', color: '#fff', fontSize: 10.5, fontWeight: 700, letterSpacing: 0.4, padding: '3px 8px', borderRadius: 999 };
   // Hero: ad poori upar ki jagah bharta hai (bina frame), uske upar Verilo + shehar ka naam + bhasha; ad ke niche Good Morning line (page me)
   return (
-    <div ref={boxRef} className="hero-ad" style={{ position: 'relative', overflow: 'hidden', background: '#111', aspectRatio: '16 / 9', maxHeight: '75vh', width: '100vw' }}>
+    <div className="hero-row">
+    <div ref={boxRef} className="hero-ad">
       <style>{`
         @keyframes adShine { 0% { transform: translateX(-120%) skewX(-20deg); } 60%, 100% { transform: translateX(260%) skewX(-20deg); } }
         @keyframes adPulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.75), 0 4px 14px rgba(0,0,0,.35); } 70%,100% { box-shadow: 0 0 0 12px rgba(255,255,255,0), 0 4px 14px rgba(0,0,0,.35); } }
@@ -163,9 +164,9 @@ export default function AdSlot({ city, overlay = null, fallback = null }) {
           <img key={ad.id} src={ad.media_url} alt={ad.title || 'Sponsored'} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         )}
         {/* upar halka kaala parda taaki Verilo/shehar ka naam saaf padhe */}
-        <div aria-hidden="true" style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 96, background: 'linear-gradient(to bottom, rgba(0,0,0,.6), rgba(0,0,0,0))', pointerEvents: 'none' }} />
+        <div aria-hidden="true" className="hero-overlay" style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 96, background: 'linear-gradient(to bottom, rgba(0,0,0,.6), rgba(0,0,0,0))', pointerEvents: 'none' }} />
       </div>
-      {overlay && <div style={{ position: 'absolute', top: 0, left: 0, right: 0, padding: 'calc(var(--hero-pad, 20px)) clamp(16px, 3vw, 40px) 0', zIndex: 2, pointerEvents: 'none' }}><div style={{ maxWidth: 1100, margin: '0 auto' }}>{overlay}</div></div>}
+      {overlay && <div className="hero-overlay" style={{ position: 'absolute', top: 0, left: 0, right: 0, padding: 'calc(var(--hero-pad, 20px)) 16px 0', zIndex: 2, pointerEvents: 'none' }}>{overlay}</div>}
       <span style={{ ...chip, bottom: 24, right: isVideo ? 62 : 12, zIndex: 2 }}>Sponsored</span>
       {isVideo && (
         <button type="button" onClick={toggleSound} aria-label={sound ? 'Mute' : 'Sound on'}
@@ -192,6 +193,8 @@ export default function AdSlot({ city, overlay = null, fallback = null }) {
           ))}
         </span>
       )}
+    </div>
+    {side && <div className="hero-side">{side}</div>}
     </div>
   );
 }

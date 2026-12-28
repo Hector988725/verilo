@@ -305,11 +305,24 @@ function CityPageContent() {
     </div>
   );
 
+  const renderSide = () => (
+    <>
+      <a onClick={(e) => { e.preventDefault(); router.replace('/'); }} href="/" style={{ fontFamily: "'Rozha One', serif", fontSize: 40, color: 'var(--navy)', lineHeight: 1.2, textDecoration: 'none', cursor: 'pointer' }}>Verilo</a>
+      <button type="button" onClick={openSwitcher} className="location-pill" style={{ cursor: 'pointer', fontFamily: 'inherit' }} aria-haspopup="dialog">
+        📍 {city}{cityState ? `, ${cityState}` : ''} <span style={{ fontSize: 10 }}>▾</span>
+      </button>
+      <div style={{ display: 'flex', border: '1.5px solid var(--line-strong)', borderRadius: 999, overflow: 'hidden' }}>
+        <button onClick={() => setLang('en')} style={{ padding: '5px 12px', fontSize: 12, fontWeight: 700, border: 'none', cursor: 'pointer', background: lang === 'en' ? 'var(--navy)' : 'transparent', color: lang === 'en' ? '#fff' : 'var(--muted)' }}>EN</button>
+        <button onClick={() => setLang('hi')} style={{ padding: '5px 12px', fontSize: 12, fontWeight: 700, border: 'none', cursor: 'pointer', background: lang === 'hi' ? 'var(--navy)' : 'transparent', color: lang === 'hi' ? '#fff' : 'var(--muted)' }}>हिं</button>
+      </div>
+    </>
+  );
+
   return (
     <div className="wrap">
       <header style={{ textAlign: 'left', marginBottom: 6 }}>
         {/* Ad ho to ad (video/banner) upar ki jagah bharta hai aur Verilo + shehar uske upar; ad na ho to purani row */}
-        <AdSlot city={city} overlay={renderTopRow(true)} fallback={renderTopRow(false)} />
+        <AdSlot city={city} overlay={renderTopRow(true)} side={renderSide()} fallback={renderTopRow(false)} />
         <p className="greeting-eyebrow">{greetingWord(t)},</p>
         <p className="greeting-headline">{t('find_trusted_people')}</p>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
