@@ -25,7 +25,7 @@ function ctaLabel(ad) {
 
 // Shehar ke hisaab ka ad: image ya chhota video. Video bina awaaz ke apne aap chalta hai;
 // awaaz sirf 🔊 dabane par (browser ka rule). Ad na ho to kuch nahi dikhta (jagah nahi ghirti).
-export default function AdSlot({ city, overlay = null, side = null, fallback = null }) {
+export default function AdSlot({ city, overlay = null, below = null, side = null, fallback = null }) {
   const [ads, setAds] = useState([]);
   const [idx, setIdx] = useState(0);
   const [sound, setSound] = useState(false);
@@ -194,6 +194,7 @@ export default function AdSlot({ city, overlay = null, side = null, fallback = n
         </span>
       )}
     </div>
+    {below && <div className="hero-below">{below}</div>}
     {side && <div className="hero-side">{side}</div>}
     </div>
   );

@@ -322,7 +322,7 @@ function CityPageContent() {
     <div className="wrap">
       <header style={{ textAlign: 'left', marginBottom: 6 }}>
         {/* Ad ho to ad (video/banner) upar ki jagah bharta hai aur Verilo + shehar uske upar; ad na ho to purani row */}
-        <AdSlot city={city} overlay={renderTopRow(true)} side={renderSide()} fallback={renderTopRow(false)} />
+        <AdSlot city={city} below={renderTopRow(false)} side={renderSide()} fallback={renderTopRow(false)} />
         <p className="greeting-eyebrow">{greetingWord(t)},</p>
         <p className="greeting-headline">{t('find_trusted_people')}</p>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>

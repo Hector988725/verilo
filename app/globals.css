@@ -43,11 +43,12 @@ html, body { overflow-x: hidden; }
 .hero-row { margin: calc(-1 * var(--hero-pad)) calc(-0.5 * var(--hero-bleed)) 14px; }
 .hero-ad { position: relative; overflow: hidden; background: #111; aspect-ratio: 16 / 9; width: 100%; }
 .hero-side { display: none; }
+.hero-below { padding: 14px 16px 0; }
 /* Badi screen: ad bina kate 16:9 me, uske bagal me Verilo + shehar + bhasha. Chhoti screen: wahi sab ad ke upar. */
 @media (min-width: 900px) {
   .hero-row { margin: 0 0 18px; display: flex; gap: 32px; align-items: center; }
   .hero-ad { width: 64%; flex: none; border-radius: 14px; }
-  .hero-overlay { display: none; }
+  .hero-overlay, .hero-below { display: none; }
   .hero-side { display: flex; flex: 1; min-width: 0; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; }
 }
 @media (min-width: 768px) {
