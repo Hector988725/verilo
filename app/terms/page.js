@@ -24,7 +24,7 @@ export default function TermsPage() {
         <p>Anyone adding a listing confirms that the information provided (name, phone number, service, and any other details) is accurate and belongs to them or their business. Verilo reserves the right to pause or remove any listing that is found to be false, misleading, spam, or in violation of these terms.</p>
 
         <h4 style={{ marginTop: 16, marginBottom: 6 }}>Fees & Listing Visibility</h4>
-        <p>A listing becomes publicly visible only after the applicable listing fee has been paid. Fees are billed for a fixed period (1, 6, or 12 months) as selected at the time of payment. You can pay once for a fixed period, or choose the optional Monthly AutoPay (₹30/month) which renews automatically until you cancel it. See our Refund & Cancellation Policy for details.</p>
+        <p>Every new listing receives a 30-day free trial. To remain publicly visible after the trial, the applicable listing fee must be paid. Fees are billed for a fixed period (3, 6, or 12 months) as selected at the time of payment (₹249, ₹399 and ₹599 respectively, inclusive of applicable taxes). Plans do not renew automatically. See our Refund & Cancellation Policy for details.</p>
 
         <h4 style={{ marginTop: 16, marginBottom: 6 }}>Your Listing Controls</h4>
         <p>You can mark yourself unavailable, pause, or permanently delete your listing from its management page. Only the person who has the private management link/verified phone for a listing may change it. Keep your management link private.</p>

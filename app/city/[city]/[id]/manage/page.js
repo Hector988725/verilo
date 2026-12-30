@@ -98,10 +98,9 @@ function ManageContent() {
   }
 
   const PLAN_LABELS = {
-    1: { title: '1 Month', price: '₹30', note: 'One-time payment — no AutoPay' },
-    auto: { title: 'Monthly AutoPay', price: '₹30/month', note: 'Optional — renews automatically, cancel anytime' },
-    6: { title: '6 Months', price: '₹150', note: 'Save ₹30 — 1 month free' },
-    12: { title: '12 Months', price: '₹300', note: 'Save ₹60 — 2 months free' },
+    3: { title: '3 Months', price: '₹249', note: 'About ₹83/month · GST included' },
+    6: { title: '6 Months', price: '₹399', note: 'About ₹67/month · Save ₹99' },
+    12: { title: '12 Months', price: '₹599', note: 'BEST VALUE · About ₹50/month · Save ₹397' },
   };
 
   async function handlePayNow(months) {
@@ -257,6 +256,17 @@ function ManageContent() {
         </div>
       )}
 
+      {isWelcome && listing.is_active && listing.trial_ends_at && (
+        <div className="profile-card" style={{ background: 'rgba(46,107,78,0.12)', border: '1.5px solid #1F6F52' }}>
+          <h3 style={{ color: '#1F6F52' }}>🎉 Your listing is live!</h3>
+          <p style={{ margin: 0 }}>
+            Customers in {city} can see you now. Your free trial runs until{' '}
+            <strong>{new Date(listing.trial_ends_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</strong>.
+            Bookmark this page — it's where you'll manage your listing and choose a plan after the trial.
+          </p>
+        </div>
+      )}
+
       {isWelcome && !listing.is_active && (
         <div className="profile-card" style={{ background: '#F3EEDD', border: '1.5px dashed #8C6224' }}>
           <h3>👋 Almost there!</h3>
@@ -320,7 +330,7 @@ function ManageContent() {
         <ul style={{ margin: '0 0 14px', paddingLeft: 18, fontSize: 13, color: '#6B7280' }}>
           <li>Stay visible to everyone searching in {city}</li>
           <li>Keep your rating & reviews public and growing</li>
-          <li>Only ₹1/day — less than a cup of tea</li>
+          <li>Just ₹1.6/day on the 12-month plan — all prices include GST</li>
         </ul>
 
         {listing.is_autopay && listing.subscription_status !== 'cancelled' ? (
@@ -342,7 +352,7 @@ function ManageContent() {
           </div>
         ) : (
           <div style={{ display: 'grid', gap: 10 }}>
-            {[1, 'auto', 6, 12].map((m) => (
+            {[3, 6, 12].map((m) => (
               <button
                 key={m}
                 className="btn-primary"
@@ -350,7 +360,7 @@ function ManageContent() {
                 disabled={payingNow}
                 style={{
                   marginTop: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                  background: m === 12 ? '#8C6224' : m === 6 ? '#9C2E20' : m === 'auto' ? '#1F6F52' : '#6B7280', textAlign: 'left', padding: '12px 16px',
+                  background: m === 12 ? '#8C6224' : m === 6 ? '#9C2E20' : '#6B7280', textAlign: 'left', padding: '12px 16px',
                 }}
               >
                 <span>

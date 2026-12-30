@@ -112,8 +112,9 @@ export async function POST(req) {
         // Server ki apni values — client ki nahi:
         phone_verified: true,
         verified: false,
-        is_active: false,
-        trial_ends_at: new Date().toISOString(),
+        // 30 din free trial: listing turant live; trial khatam hone par plan (3/6/12 mahine) lena hoga
+        is_active: true,
+        trial_ends_at: new Date(Date.now() + 30 * 86400000).toISOString(),
         manage_token: manageToken,
         owner_id: user.id,
       })

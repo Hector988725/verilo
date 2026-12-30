@@ -3,7 +3,7 @@ import { CATEGORIES } from '../../lib/categories';
 
 export const metadata = {
   title: 'Apna Kaam Online Dikhayein | Verilo',
-  description: 'Plumber, electrician, tutor, tailor, DJ, photographer — Verilo par apni listing banayein. Customer seedha aapko call kare. Sirf ₹30/mahina.',
+  description: 'Plumber, electrician, tutor, tailor, DJ, photographer — Verilo par apni listing banayein. Customer seedha aapko call kare. Pehle 30 din free, phir 12 mahine ka sirf ₹599.',
 };
 
 const BROWN = '#8C6224', RED = '#9C2E20', INK = '#141F29', MUTED = '#6B7280', LINE = '#E7E0CC';
@@ -25,20 +25,20 @@ const BENEFITS = [
 const STEPS = [
   ['1', 'Account banayein', 'Email se provider account. 2 minute ka kaam.'],
   ['2', 'Listing daalein', 'Naam, kaam, area, phone number aur photo jodein.'],
-  ['3', '₹30 pay karke live ho jayein', 'UPI se payment karte hi aapki listing sabko dikhne lagti hai.'],
+  ['3', '30 din free, turant live', 'Listing banate hi sabko dikhne lagti hai. Trial ke baad UPI se plan lein aur live rahein.'],
 ];
 
 const PLANS = [
-  ['1 Mahina', '₹30', ''],
-  ['6 Mahine', '₹150', '1 mahina free'],
-  ['12 Mahine', '₹300', '2 mahine free'],
+  ['3 Mahine', '₹249', 'GST ke saath'],
+  ['6 Mahine', '₹399', '₹99 bachao'],
+  ['12 Mahine', '₹599', 'BEST VALUE · ₹397 bachao'],
 ];
 
 const FAQ = [
   ['Customer ko kuch dena padta hai?', 'Nahi. Customer ke liye Verilo dekhna aur call karna hamesha free hai.'],
   ['Kya Verilo mere kaam ka paisa kaat-ta hai?', 'Nahi. Customer aur aapke beech jo bhi paisa hota hai, Verilo ka usse koi lena-dena nahi. Aap sirf listing fee dete hain.'],
   ['Kaun si services jud sakti hain?', 'Plumber, electrician, mistri, mechanic, AC repair, beauty parlour, tailor, tuition, DJ, photographer aur bahut si. Alag kaam ho to "Other" chunein.'],
-  ['Kitna kharcha hai?', '₹30/mahina. 6 mahine ya 12 mahine lene par sasta padta hai.'],
+  ['Kitna kharcha hai?', 'Pehle 30 din free. Phir 3 mahine ₹249, 6 mahine ₹399 ya 12 mahine ₹599 (GST ke saath). Lamba plan lene par sasta padta hai.'],
 ];
 
 export default async function GrowPage({ searchParams }) {
@@ -60,7 +60,7 @@ export default async function GrowPage({ searchParams }) {
           Apna kaam online dikhayein, customer seedha aapko call kare
         </h1>
         <p style={{ color: 'rgba(255,255,255,0.82)', fontSize: 15, lineHeight: 1.55, margin: '0 auto 22px', maxWidth: 480 }}>
-          Verilo par apni listing banayein. Plumber, electrician, tutor, tailor, DJ, photographer — sabke liye. Sirf <b>₹30/mahina</b>, koi commission nahi.
+          Verilo par apni listing banayein. Plumber, electrician, tutor, tailor, DJ, photographer — sabke liye. Pehle 30 din free, phir <b>12 mahine ka sirf ₹599</b>, koi commission nahi.
         </p>
         <Link href={start} style={{ ...btn, background: '#E0B864', color: '#141F29' }}>Apni Listing Banayein →</Link>
         <div style={{ marginTop: 14 }}>

@@ -42,22 +42,22 @@ export default function PricingPage() {
       <div className="profile-card">
         <h3>Listing Fee for Service Providers</h3>
         <p style={{ marginBottom: 14 }}>
-          A listing goes live once a provider completes payment for one of these plans (paid
-          via Razorpay):
+          Every new listing goes live immediately with a 30-day free trial. To stay visible after the
+          trial, a provider chooses one of these plans (paid via Razorpay). Prices include GST.
         </p>
         <div style={{ display: 'grid', gap: 10 }}>
           <div style={{ background: '#F3EEDD', borderRadius: 10, padding: '12px 16px' }}>
-            <strong>1 Month — ₹30</strong>
+            <strong>3 Months — ₹249</strong>
           </div>
           <div style={{ background: '#F3EEDD', borderRadius: 10, padding: '12px 16px' }}>
-            <strong>6 Months — ₹150</strong> <span style={{ color: '#6B7280', fontSize: 13 }}>(1 month free)</span>
+            <strong>6 Months — ₹399</strong> <span style={{ color: '#6B7280', fontSize: 13 }}>(save ₹99)</span>
           </div>
           <div style={{ background: '#F3EEDD', borderRadius: 10, padding: '12px 16px' }}>
-            <strong>12 Months — ₹300</strong> <span style={{ color: '#6B7280', fontSize: 13 }}>(2 months free)</span>
+            <strong>12 Months — ₹599</strong> <span style={{ color: '#6B7280', fontSize: 13 }}>(best value, save ₹397)</span>
           </div>
         </div>
         <p style={{ marginTop: 14, fontSize: 13, color: '#6B7280' }}>
-          You can also choose the optional Monthly AutoPay (₹30/month, cancel anytime). Browsing listings and calling a provider is always free for customers. See our{' '}
+          Plans do not renew automatically. Browsing listings and calling a provider is always free for customers. See our{' '}
           <Link href="/refund" style={{ color: '#8C6224' }}>Refund & Cancellation Policy</Link>{' '}
           and <Link href="/terms" style={{ color: '#8C6224' }}>Terms & Conditions</Link> for full details.
         </p>

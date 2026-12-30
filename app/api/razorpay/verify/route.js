@@ -31,9 +31,11 @@ export async function POST(req) {
       .update({ razorpay_payment_id, status: 'paid', period_start: new Date().toISOString() })
       .eq('razorpay_order_id', razorpay_order_id);
 
-    // Extend the listing's active period by the paid number of months from today
-    const newTrialEnd = new Date();
-    newTrialEnd.setDate(newTrialEnd.getDate() + months * 30);
+    // Active period badhao: bacha hua trial/paid samay nahi jaata — naya samay uske baad se judta hai
+    const { data: cur } = await admin.from('listings').select('trial_ends_at').eq('id', listing_id).single();
+    const curEnd = cur && cur.trial_ends_at ? new Date(cur.trial_ends_at) : null;
+    const newTrialEnd = curEnd && curEnd.getTime() > Date.now() ? new Date(curEnd) : new Date();
+    newTrialEnd.setMonth(newTrialEnd.getMonth() + months);
     await admin.from('listings').update({ trial_ends_at: newTrialEnd.toISOString(), is_active: true }).eq('id', listing_id);
 
     await notifyListingOwner(admin, listing_id, {

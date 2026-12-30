@@ -341,7 +341,7 @@ function AddListingContent() {
         <button className="btn-primary" type="submit" disabled={submitting || !phoneOk}>
           {submitting ? 'Adding...' : !phoneOk ? 'Verify phone to continue' : 'Add Listing'}
         </button>
-        <p className="status-note">Your listing goes live as soon as you complete payment (starts at ₹30/month)</p>
+        <p className="status-note">Your listing goes live right away with a 30-day free trial. After that, plans start at ₹249 for 3 months (GST included).</p>
       </form>
     </div>
   );

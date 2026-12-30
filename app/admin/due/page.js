@@ -156,8 +156,8 @@ export default function DueListPage() {
       ? `${window.location.origin}/city/${encodeURIComponent(cityName)}/${item.id}`
       : '';
     const msg = item.daysLeft < 0
-      ? `Hi ${item.name}, your Verilo listing's free period has ended. Pay ₹30 to keep it active: ${profileUrl}`
-      : `Hi ${item.name}, your Verilo trial ends in ${item.daysLeft} day(s). Pay ₹30 anytime to keep your listing active after that: ${profileUrl}`;
+      ? `Hi ${item.name}, your Verilo listing's free period has ended. Choose a plan (from ₹249 for 3 months) to keep it active: ${profileUrl}`
+      : `Hi ${item.name}, your Verilo trial ends in ${item.daysLeft} day(s). Choose a plan (from ₹249 for 3 months) anytime to keep your listing active after that: ${profileUrl}`;
     return `https://wa.me/91${item.phone}?text=${encodeURIComponent(msg)}`;
   }
 

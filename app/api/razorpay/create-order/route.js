@@ -4,10 +4,11 @@ import { supabaseAdmin } from '../../../../lib/supabaseClient';
 
 // Plan pricing: months -> amount in paise. Longer plans are discounted to
 // encourage upfront payment (better cash flow, fewer reminders needed).
+// Final daam, GST-inclusive. Mahine wala (1) plan band hai.
 const PLANS = {
-  1: 3000,    // ₹30 for 1 month
-  6: 15000,   // ₹150 for 6 months (1 month free vs ₹180)
-  12: 30000,  // ₹300 for 12 months (2 months free vs ₹360)
+  3: 24900,   // ₹249 for 3 months
+  6: 39900,   // ₹399 for 6 months
+  12: 59900,  // ₹599 for 12 months
 };
 
 export async function POST(req) {
@@ -15,7 +16,8 @@ export async function POST(req) {
     const { listing_id, months } = await req.json();
     if (!listing_id) return NextResponse.json({ error: 'listing_id required' }, { status: 400 });
 
-    const plan = PLANS[months] ? months : 1;
+    const plan = Number(months);
+    if (!PLANS[plan]) return NextResponse.json({ error: 'Choose a 3, 6 or 12 month plan' }, { status: 400 });
     const amount = PLANS[plan];
 
     const order = await razorpay.orders.create({
