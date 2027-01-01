@@ -7,6 +7,7 @@ const AuthContext = createContext({
   loading: true,
   signUp: async () => {},
   signIn: async () => {},
+  signInWithGoogle: async () => ({}),
   signOut: async () => {},
 });
 
@@ -46,6 +47,16 @@ export function AuthProvider({ children }) {
     return { data, error };
   }
 
+  // Google se login/signup (free). Supabase -> Authentication -> Providers -> Google chalu hona chahiye.
+  // Login ke baad usi page par wapas (jisme ?next=... bacha rehta hai), wahan se user apni manzil par jaata hai.
+  async function signInWithGoogle() {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.href },
+    });
+    return { error };
+  }
+
   async function signOut() {
     await supabase.auth.signOut();
   }
@@ -58,7 +69,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, signUp, signIn, signOut, resetPassword }}>
+    <AuthContext.Provider value={{ user, loading, signUp, signIn, signInWithGoogle, signOut, resetPassword }}>
       {children}
     </AuthContext.Provider>
   );

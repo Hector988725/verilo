@@ -15,7 +15,7 @@ export default function ProviderLoginPage() {
 }
 
 function ProviderLoginContent() {
-  const { user, signUp, signIn, resetPassword } = useAuth();
+  const { user, signUp, signIn, signInWithGoogle, resetPassword } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = searchParams.get('next') || '/provider/dashboard';
@@ -51,6 +51,21 @@ function ProviderLoginContent() {
   const [err, setErr] = useState('');
   const [info, setInfo] = useState('');
   const [busy, setBusy] = useState(false);
+  const [gBusy, setGBusy] = useState(false);
+
+  // Google, Facebook/Instagram/WhatsApp jaise in-app browser me login nahi karne deta
+  async function handleGoogle() {
+    setErr(''); setInfo('');
+    let embedded = false;
+    try { embedded = /FBAN|FBAV|Instagram|Line\/|; wv\)|WhatsApp/i.test(navigator.userAgent || ''); } catch (e) {}
+    if (embedded) { setErr('Google login does not work inside this app. Open this page in Chrome (menu ⋮ → Open in Chrome).'); return; }
+    setGBusy(true);
+    const { error } = await signInWithGoogle();
+    if (error) {
+      setErr(/provider is not enabled|Unsupported provider/i.test(error.message || '') ? 'Google login is not available right now. Please use email.' : (error.message || 'Could not start Google login'));
+      setGBusy(false);
+    }
+  }
   // 'signup' / 'forgot' = mail bhej di gayi: tab form chhupakar sirf "mail check karo" sandesh dikhao
   const [sent, setSent] = useState('');
 
@@ -151,6 +166,19 @@ function ProviderLoginContent() {
           <p style={{ fontSize: 13.5, color: 'var(--muted)', marginBottom: 4 }}>
             Enter the email on your provider account — we'll send you a link to reset your password.
           </p>
+        )}
+
+        {mode !== 'forgot' && (
+          <div style={{ margin: '4px 0 10px' }}>
+            <button type="button" onClick={handleGoogle} disabled={gBusy}
+              style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, background: '#fff', color: '#1A1A1A', fontWeight: 700, fontSize: 14.5, border: '1.5px solid var(--line-strong)', borderRadius: 10, padding: '11px 0', cursor: gBusy ? 'wait' : 'pointer', fontFamily: 'inherit' }}>
+              <span aria-hidden="true" style={{ fontWeight: 900, fontSize: 17, color: '#4285F4', fontFamily: 'Arial, sans-serif' }}>G</span>
+              {gBusy ? 'Opening Google...' : mode === 'signup' ? 'Sign up with Google' : 'Sign in with Google'}
+            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--muted)', fontSize: 12, marginTop: 10 }}>
+              <span style={{ flex: 1, height: 1, background: 'var(--line)' }} />or use email<span style={{ flex: 1, height: 1, background: 'var(--line)' }} />
+            </div>
+          </div>
         )}
 
         <form onSubmit={handleSubmit}>
